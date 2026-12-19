@@ -154,9 +154,9 @@
       "id": "rockbenben.RcloneDeck",
       "repo": "rockbenben/rclone-deck",
       "folder": "RcloneDeck",
-      "version": "0.2.0",
-      "tag": "v0.2.0",
-      "releaseDate": "2026-11-19",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "releaseDate": "2026-11-25",
       "moniker": "rclone-deck",
       "name": "rclone-deck",
       "shortDescription": "Two-way R2 / S3 sync panel that runs only on your own computer",
@@ -175,9 +175,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "rclone-deck_0.2.0_x64-setup.exe",
-        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.2.0/rclone-deck_0.2.0_x64-setup.exe",
-        "sha256": "F0EC5B6F968637DBD95563A87C229C937686DA3A4709EEF8DB60C9F648336E4E"
+        "assetName": "rclone-deck_0.3.0_x64-setup.exe",
+        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.3.0/rclone-deck_0.3.0_x64-setup.exe",
+        "sha256": "2C27D22DE87D257C48B581FA10259911CD92BD73DB6A8A51E965898842F91E54"
       },
       "arp": {
         "productCode": "rclone-deck",

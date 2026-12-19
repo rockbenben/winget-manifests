@@ -43,9 +43,9 @@
       "id": "rockbenben.WindowShuttle",
       "repo": "rockbenben/WindowShuttle",
       "folder": "WindowShuttle",
-      "version": "1.1.0",
-      "tag": "v1.1.0",
-      "releaseDate": "2026-11-15",
+      "version": "1.1.1",
+      "tag": "v1.1.1",
+      "releaseDate": "2026-11-21",
       "moniker": "windowshuttle",
       "name": "WindowShuttle",
       "shortDescription": "Move windows between monitors without dragging - flick one across, or trade two screens whole",
@@ -66,9 +66,9 @@
         "type": "zip",
         "nestedInstallerType": "portable",
         "relativeFilePath": "WindowShuttle.exe",
-        "assetName": "WindowShuttle-v1.1.0-win-x64.zip",
-        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.1.0/WindowShuttle-v1.1.0-win-x64.zip",
-        "sha256": "11B510E271056EFD793E3E82CAE694DF0586353B86953955566672197C9F506F"
+        "assetName": "WindowShuttle-v1.1.1-win-x64.zip",
+        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.1.1/WindowShuttle-v1.1.1-win-x64.zip",
+        "sha256": "23E1ECEB03E9862489D300F8374C6C17F2F5B4C78D7F5A485A7E78AD081D35A5"
       },
       "arp": null,
       "tagPattern": "v{version}",
@@ -78,8 +78,8 @@
       "id": "rockbenben.RepoRadar",
       "repo": "rockbenben/repo-radar",
       "folder": "RepoRadar",
-      "version": "1.5.2",
-      "tag": "v1.5.2",
+      "version": "1.5.3",
+      "tag": "v1.5.3",
       "releaseDate": "2026-11-20",
       "moniker": "repo-radar",
       "name": "repo-radar",
@@ -99,13 +99,13 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "repo-radar-1.5.2-x64-setup.exe",
-        "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.5.2/repo-radar-1.5.2-x64-setup.exe",
-        "sha256": "C7FD668B59A165352326C97B0D9C222608997EDFF4D950E5672361FB92AD7027"
+        "assetName": "repo-radar-1.5.3-x64-setup.exe",
+        "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.5.3/repo-radar-1.5.3-x64-setup.exe",
+        "sha256": "6742D7A530C20120CA8CEF7ED0A08722ED4DFFE7C172A9FB98552A5FC0591790"
       },
       "arp": {
         "productCode": "c22c52bc-3afa-5460-9659-015bb3ff9cae",
-        "displayName": "repo-radar 1.5.2",
+        "displayName": "repo-radar 1.5.3",
         "publisher": "rockbenben",
         "displayNamePattern": "repo-radar {version}"
       },
@@ -116,9 +116,9 @@
       "id": "rockbenben.Shuzhai",
       "repo": "rockbenben/shuzhai",
       "folder": "Shuzhai",
-      "version": "1.3.0",
-      "tag": "v1.3.0",
-      "releaseDate": "2026-11-13",
+      "version": "1.3.2",
+      "tag": "v1.3.2",
+      "releaseDate": "2026-11-24",
       "moniker": "shuzhai",
       "name": "Shuzhai",
       "shortDescription": "Your folder is your bookshelf: covers for txt novels, chapters, and where you left off",
@@ -137,13 +137,13 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "shuzhai-1.3.0-x64-setup.exe",
-        "url": "https://github.com/rockbenben/shuzhai/releases/download/v1.3.0/shuzhai-1.3.0-x64-setup.exe",
-        "sha256": "7B98AC43FA68C480225375FA51331C621180B47CCC68CAE7DF1B478FF9C11CBD"
+        "assetName": "shuzhai-1.3.2-x64-setup.exe",
+        "url": "https://github.com/rockbenben/shuzhai/releases/download/v1.3.2/shuzhai-1.3.2-x64-setup.exe",
+        "sha256": "A40AB85F43B75269B6D3AD826602D57E207165D897BC90FC8F52703EDF0BA2F4"
       },
       "arp": {
         "productCode": "a2a4b670-7368-5d07-92e5-ecaabd05c681",
-        "displayName": "书斋 1.3.0",
+        "displayName": "书斋 1.3.2",
         "publisher": "rockbenben",
         "displayNamePattern": "书斋 {version}"
       },
@@ -154,9 +154,9 @@
       "id": "rockbenben.RcloneDeck",
       "repo": "rockbenben/rclone-deck",
       "folder": "RcloneDeck",
-      "version": "0.1.1",
-      "tag": "v0.1.1",
-      "releaseDate": "2026-10-20",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "releaseDate": "2026-11-19",
       "moniker": "rclone-deck",
       "name": "rclone-deck",
       "shortDescription": "Two-way R2 / S3 sync panel that runs only on your own computer",
@@ -175,9 +175,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "rclone-deck_0.1.1_x64-setup.exe",
-        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.1.1/rclone-deck_0.1.1_x64-setup.exe",
-        "sha256": "C61F2B1249994E0DAFB1ADCB438D75D68335ACF26159430551F2EBA988291387"
+        "assetName": "rclone-deck_0.2.0_x64-setup.exe",
+        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.2.0/rclone-deck_0.2.0_x64-setup.exe",
+        "sha256": "F0EC5B6F968637DBD95563A87C229C937686DA3A4709EEF8DB60C9F648336E4E"
       },
       "arp": {
         "productCode": "rclone-deck",
@@ -192,9 +192,9 @@
       "id": "rockbenben.SubtitleTranslator",
       "repo": "rockbenben/subtitle-translator",
       "folder": "SubtitleTranslator",
-      "version": "3.3.0",
-      "tag": "v3.3.0",
-      "releaseDate": "2026-11-29",
+      "version": "3.3.1",
+      "tag": "v3.3.1",
+      "releaseDate": "2026-12-07",
       "moniker": "subtitle-translator",
       "name": "SubtitleTranslator",
       "shortDescription": "Translate a whole season of subtitles in one pass - timing untouched",
@@ -213,9 +213,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "SubtitleTranslator_3.3.0_x64_setup.exe",
-        "url": "https://github.com/rockbenben/subtitle-translator/releases/download/v3.3.0/SubtitleTranslator_3.3.0_x64_setup.exe",
-        "sha256": "9A6D363DB0014EC05CD966002164B4BC0DF3C797B5BAF73D7A35338880FF7111"
+        "assetName": "SubtitleTranslator_3.3.1_x64_setup.exe",
+        "url": "https://github.com/rockbenben/subtitle-translator/releases/download/v3.3.1/SubtitleTranslator_3.3.1_x64_setup.exe",
+        "sha256": "E1CD9E89E749FF1DA33E33B53AD8EB910A73C2066AA4285385BDDF29E9D32311"
       },
       "arp": {
         "productCode": "Subtitle Translator",

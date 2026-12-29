@@ -42,9 +42,9 @@
       "id": "rockbenben.WindowShuttle",
       "repo": "rockbenben/WindowShuttle",
       "folder": "WindowShuttle",
-      "version": "1.1.1",
-      "tag": "v1.1.1",
-      "releaseDate": "2026-11-21",
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "releaseDate": "2026-12-29",
       "moniker": "windowshuttle",
       "name": "WindowShuttle",
       "shortDescription": "Move windows between monitors without dragging - flick one across, or trade two screens whole",
@@ -65,13 +65,31 @@
         "type": "zip",
         "nestedInstallerType": "portable",
         "relativeFilePath": "WindowShuttle.exe",
-        "assetName": "WindowShuttle-v1.1.1-win-x64.zip",
-        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.1.1/WindowShuttle-v1.1.1-win-x64.zip",
-        "sha256": "23E1ECEB03E9862489D300F8374C6C17F2F5B4C78D7F5A485A7E78AD081D35A5"
+        "assetName": "WindowShuttle-v1.2.0-win-x64.zip",
+        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.2.0/WindowShuttle-v1.2.0-win-x64.zip",
+        "sha256": "8283F2B7233186EA7043F5C071974C542BEE03EF4B5CFB9EA0B388194AE13F37"
       },
       "arp": null,
       "tagPattern": "v{version}",
-      "assetNamePattern": "WindowShuttle-v{version}-win-x64.zip"
+      "assetNamePattern": "WindowShuttle-v{version}-win-x64.zip",
+      "architecturePatterns": {
+        "arm64": "WindowShuttle-v{version}-win-arm64.zip"
+      },
+      "requiredAssets": [
+        "SHA256SUMS.txt",
+        "WindowShuttle-v{version}-setup.exe",
+        "WindowShuttle-v{version}-win-arm64.zip"
+      ],
+      "installerVariants": [
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "assetName": "WindowShuttle-v1.2.0-win-arm64.zip",
+          "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.2.0/WindowShuttle-v1.2.0-win-arm64.zip",
+          "sha256": "C232A03EB163BFD5F437854E486CC0ED4749FA6176990622FCAC78D1590A6E2C"
+        }
+      ]
     },
     {
       "id": "rockbenben.RepoRadar",
@@ -109,22 +127,22 @@
         "displayNamePattern": "repo-radar {version}"
       },
       "tagPattern": "v{version}",
-      "assetNamePattern": "repo-radar-{version}-x64-setup.exe"
+      "assetNamePattern": "repo-radar-{version}-x64-setup.exe",
+      "paused": true
     },
     {
       "id": "rockbenben.Shuzhai",
       "repo": "rockbenben/shuzhai",
       "folder": "Shuzhai",
-      "version": "1.3.2",
-      "tag": "v1.3.2",
-      "releaseDate": "2026-11-24",
+      "version": "1.4.0",
+      "tag": "v1.4.0",
+      "releaseDate": "2026-12-29",
       "moniker": "shuzhai",
       "name": "Shuzhai",
-      "shortDescription": "Your folder is your bookshelf: covers for txt novels, chapters, and where you left off",
+      "shortDescription": "Local bookshelf and reader for TXT, PDF and EPUB",
       "description": [
-        "Shuzhai (书斋) turns a plain folder of txt novels into a readable bookshelf.",
-        "",
-        "It generates covers, splits chapters, remembers where you stopped reading, and lets you rate a book when you finish it."
+        "Organize TXT, PDF and EPUB books in a local bookshelf.",
+        "Resume reading where you left off."
       ],
       "tags": [
         "ebook",
@@ -136,29 +154,35 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "shuzhai-1.3.2-x64-setup.exe",
-        "url": "https://github.com/rockbenben/shuzhai/releases/download/v1.3.2/shuzhai-1.3.2-x64-setup.exe",
-        "sha256": "A40AB85F43B75269B6D3AD826602D57E207165D897BC90FC8F52703EDF0BA2F4"
+        "assetName": "shuzhai-1.4.0-x64-setup.exe",
+        "url": "https://github.com/rockbenben/shuzhai/releases/download/v1.4.0/shuzhai-1.4.0-x64-setup.exe",
+        "sha256": "BF7F4C8B66243B2292E10B4B2338D90624549ADFA657EAA0AF739C2A1FABEA06"
       },
       "arp": {
         "productCode": "a2a4b670-7368-5d07-92e5-ecaabd05c681",
-        "displayName": "书斋 1.3.2",
+        "displayName": "书斋 1.4.0",
         "publisher": "rockbenben",
         "displayNamePattern": "书斋 {version}"
       },
       "tagPattern": "v{version}",
-      "assetNamePattern": "shuzhai-{version}-x64-setup.exe"
+      "assetNamePattern": "shuzhai-{version}-x64-setup.exe",
+      "requiredAssets": [
+        "SHA256SUMS.txt",
+        "latest.yml"
+      ]
     },
     {
       "id": "rockbenben.RcloneDeck",
       "repo": "rockbenben/rclone-deck",
       "folder": "RcloneDeck",
-      "version": "0.3.0",
-      "tag": "v0.3.0",
-      "releaseDate": "2026-11-25",
+      "version": "0.3.1",
+      "tag": "v0.3.1",
+      "releaseDate": "2026-12-29",
       "moniker": "rclone-deck",
       "name": "rclone-deck",
-      "packageDependencies": ["Rclone.Rclone"],
+      "packageDependencies": [
+        "Rclone.Rclone"
+      ],
       "shortDescription": "Two-way R2 / S3 sync panel that runs only on your own computer",
       "description": [
         "rclone-deck is a two-way R2 / S3 sync panel that runs only on your own machine.",
@@ -175,9 +199,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "rclone-deck_0.3.0_x64-setup.exe",
-        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.3.0/rclone-deck_0.3.0_x64-setup.exe",
-        "sha256": "2C27D22DE87D257C48B581FA10259911CD92BD73DB6A8A51E965898842F91E54"
+        "assetName": "rclone-deck_0.3.1_x64-setup.exe",
+        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.3.1/rclone-deck_0.3.1_x64-setup.exe",
+        "sha256": "A4C41B7691CB08A52005D2E412423C07B1A62A3D8AF2573A58B874C804C60788"
       },
       "arp": {
         "productCode": "rclone-deck",
@@ -186,7 +210,25 @@
         "displayNamePattern": null
       },
       "tagPattern": "v{version}",
-      "assetNamePattern": "rclone-deck_{version}_x64-setup.exe"
+      "assetNamePattern": "rclone-deck_{version}_x64-setup.exe",
+      "architecturePatterns": {
+        "arm64": "rclone-deck_{version}_arm64-setup.exe"
+      },
+      "requiredAssets": [
+        "SHA256SUMS",
+        "rclone-deck_{version}_x64-setup.exe.sig",
+        "rclone-deck_{version}_arm64-setup.exe.sig"
+      ],
+      "installerVariants": [
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "assetName": "rclone-deck_0.3.1_arm64-setup.exe",
+          "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.3.1/rclone-deck_0.3.1_arm64-setup.exe",
+          "sha256": "6C7974A1944DD84AD31CBA17B17AE52C8BBB2900D3C7F789375D9EDFB13F7C2F"
+        }
+      ]
     },
     {
       "id": "rockbenben.SubtitleTranslator",
@@ -307,9 +349,9 @@
       "id": "rockbenben.MdPublisher",
       "repo": "rockbenben/md-publisher",
       "folder": "MdPublisher",
-      "version": "0.5.0",
-      "tag": "v0.5.0",
-      "releaseDate": "2026-10-27",
+      "version": "0.6.0",
+      "tag": "v0.6.0",
+      "releaseDate": "2026-12-29",
       "moniker": "md-publisher",
       "name": "md-publisher",
       "shortDescription": "Write Markdown once, publish in bulk to 少数派 / 知乎 / 公众号 / 什么值得买 / 掘金 / X",
@@ -328,26 +370,30 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "md-publisher-Setup-0.5.0.exe",
-        "url": "https://github.com/rockbenben/md-publisher/releases/download/v0.5.0/md-publisher-Setup-0.5.0.exe",
-        "sha256": "F2884E17FDEA53C03AF3B40F27AB0329C4CD5832CAFD57FFDEC2E5B64218F09D"
+        "assetName": "md-publisher-Setup-0.6.0.exe",
+        "url": "https://github.com/rockbenben/md-publisher/releases/download/v0.6.0/md-publisher-Setup-0.6.0.exe",
+        "sha256": "3C3971E08E4B36F9A8BC50161159C2DEA4415D1DB22A236D1ECAA18DD2240017"
       },
       "arp": {
         "productCode": "fc0c7050-e4ae-56dc-8d5f-2589577363f8",
-        "displayName": "md-publisher 0.5.0",
+        "displayName": "md-publisher 0.6.0",
         "publisher": "rockbenben",
         "displayNamePattern": "md-publisher {version}"
       },
       "tagPattern": "v{version}",
-      "assetNamePattern": "md-publisher-Setup-{version}.exe"
+      "assetNamePattern": "md-publisher-Setup-{version}.exe",
+      "requiredAssets": [
+        "SHA256SUMS",
+        "latest.yml"
+      ]
     },
     {
       "id": "rockbenben.QuickText",
       "repo": "rockbenben/QuickText",
       "folder": "QuickText",
-      "version": "1.4.2",
-      "tag": "v1.4.2",
-      "releaseDate": "2026-10-04",
+      "version": "1.6.0",
+      "tag": "v1.6.0",
+      "releaseDate": "2026-12-29",
       "moniker": "quicktext",
       "name": "QuickText",
       "shortDescription": "Windows tray snippet manager and text expander - recall by pinyin or abbreviation, paste at the cursor",
@@ -369,9 +415,9 @@
         "type": "zip",
         "nestedInstallerType": "portable",
         "relativeFilePath": "QuickText.exe",
-        "assetName": "QuickText-v1.4.2-win-x64.zip",
-        "url": "https://github.com/rockbenben/QuickText/releases/download/v1.4.2/QuickText-v1.4.2-win-x64.zip",
-        "sha256": "F8DABE51E7F8C02CB113FD520FC3A6F6E8132FC97B8104C1F99A6D49204F078D"
+        "assetName": "QuickText-v1.6.0-win-x64.zip",
+        "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-win-x64.zip",
+        "sha256": "5422A34D25DAD2724E96332E69737B67AD5FAD7E360A3DF907F862FC4D6B2076"
       },
       "arp": null,
       "tagPattern": "v{version}",
@@ -385,7 +431,17 @@
       ],
       "architecturePatterns": {
         "arm64": "QuickText-v{version}-win-arm64.zip"
-      }
+      },
+      "installerVariants": [
+        {
+          "architectures": [
+            "arm64"
+          ],
+          "assetName": "QuickText-v1.6.0-win-arm64.zip",
+          "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-win-arm64.zip",
+          "sha256": "B5745053602FCE5CD4B3E7053B12128F659A20145AD8B474C13D0CC72B39BEBD"
+        }
+      ]
     },
     {
       "id": "rockbenben.LifeGuide",
@@ -431,15 +487,16 @@
         "latest-mac.yml",
         "latest-linux.yml",
         "latest-linux-arm64.yml"
-      ]
+      ],
+      "paused": true
     },
     {
       "id": "rockbenben.StashBay",
-      "repo": "rockbenben/048-stashbay",
+      "repo": "rockbenben/stashbay",
       "folder": "StashBay",
-      "version": "",
-      "tag": "",
-      "releaseDate": "",
+      "version": "1.1.0",
+      "tag": "v1.1.0",
+      "releaseDate": "2026-12-29",
       "moniker": "stashbay",
       "name": "StashBay",
       "publisher": "StashBay",
@@ -455,9 +512,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "inno",
-        "assetName": "",
-        "url": "",
-        "sha256": ""
+        "assetName": "StashBay-v1.1.0-setup.exe",
+        "url": "https://github.com/rockbenben/stashbay/releases/download/v1.1.0/StashBay-v1.1.0-setup.exe",
+        "sha256": "7FD46AE02562D256B086405248B21082E1FA83CFB9B788248946D05BDE697593"
       },
       "arp": {
         "productCode": "{6F3B9A21-7C64-4E2C-9E9B-2E4B1C7A5D31}_is1",
@@ -473,6 +530,128 @@
         "StashBay-v{version}-win-arm64.zip",
         "StashBay-v{version}-win-x64-needs-dotnet10.zip",
         "StashBay-v{version}-win-arm64-needs-dotnet10.zip"
+      ]
+    },
+    {
+      "id": "rockbenben.Zhengyin",
+      "repo": "rockbenben/zhengyin",
+      "folder": "Zhengyin",
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "releaseDate": "2026-12-29",
+      "moniker": "zhengyin",
+      "name": "正音",
+      "shortDescription": "Local pronunciation practice and phoneme-level comparison",
+      "description": [
+        "Compare individual sounds with reference recordings and review pronunciation locally."
+      ],
+      "tags": [
+        "pronunciation",
+        "language-learning",
+        "offline"
+      ],
+      "minimumOSVersion": "10.0.0.0",
+      "installer": {
+        "type": "nullsoft",
+        "assetName": "zhengyin-1.2.0-win-setup.exe",
+        "url": "https://github.com/rockbenben/zhengyin/releases/download/v1.2.0/zhengyin-1.2.0-win-setup.exe",
+        "sha256": "E517A2352F50264B286C511ACA19B5735F4566CE3923241BF5DD2DB675A70562"
+      },
+      "arp": {
+        "productCode": "db8f0682-8a7d-5cec-9d66-7458968b60c6",
+        "displayName": "正音 1.2.0",
+        "publisher": "rockbenben",
+        "displayNamePattern": "正音 {version}"
+      },
+      "tagPattern": "v{version}",
+      "assetNamePattern": "zhengyin-{version}-win-setup.exe",
+      "requiredAssets": [
+        "SHA256SUMS",
+        "latest.yml"
+      ]
+    },
+    {
+      "id": "rockbenben.Shiye",
+      "repo": "rockbenben/shiye",
+      "folder": "Shiye",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "releaseDate": "2026-12-29",
+      "moniker": "shiye",
+      "name": "办事师爷",
+      "shortDescription": "Local desktop tasks and scheduled reminders",
+      "description": [
+        "Turn notes into timed tasks, manage them on your own computer, and receive reminders."
+      ],
+      "tags": [
+        "tasks",
+        "reminders",
+        "productivity",
+        "offline"
+      ],
+      "minimumOSVersion": "10.0.0.0",
+      "installer": {
+        "type": "nullsoft",
+        "assetName": "shiye-0.3.0-win-setup.exe",
+        "url": "https://github.com/rockbenben/shiye/releases/download/v0.3.0/shiye-0.3.0-win-setup.exe",
+        "sha256": "7434A95E63C2ED74340BB2EDB4F77B3DA9300FF3ABA6B99D20428CECA00CD607",
+        "architectures": [
+          "x64",
+          "arm64"
+        ]
+      },
+      "arp": {
+        "productCode": "fbd61923-6836-581b-b11d-0127c341395f",
+        "displayName": "办事师爷 0.3.0",
+        "publisher": "rockbenben",
+        "displayNamePattern": "办事师爷 {version}"
+      },
+      "tagPattern": "v{version}",
+      "assetNamePattern": "shiye-{version}-win-setup.exe",
+      "requiredAssets": [
+        "SHA256SUMS",
+        "latest.yml",
+        "shiye-{version}-win-x64.zip",
+        "shiye-{version}-win-arm64.zip"
+      ]
+    },
+    {
+      "id": "rockbenben.RubricDesk",
+      "repo": "rockbenben/rubric-desk",
+      "folder": "RubricDesk",
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "releaseDate": "2026-12-29",
+      "moniker": "rubric-desk",
+      "name": "RubricDesk",
+      "shortDescription": "Local-first batch evaluation and review workbench",
+      "description": [
+        "Create rubrics to evaluate tickets and subtitles in batches, review individual results, and export Excel."
+      ],
+      "tags": [
+        "evaluation",
+        "ai",
+        "subtitles",
+        "productivity",
+        "local-first"
+      ],
+      "minimumOSVersion": "10.0.0.0",
+      "installer": {
+        "type": "nullsoft",
+        "assetName": "RubricDesk_0.1.0_x64-setup.exe",
+        "url": "https://github.com/rockbenben/rubric-desk/releases/download/v0.1.0/RubricDesk_0.1.0_x64-setup.exe",
+        "sha256": "F4DADD271EC7BC1523ED398EF34D88CE4CD0490A86FE0FD01BFEFCBA89533939"
+      },
+      "arp": {
+        "productCode": "RubricDesk",
+        "displayName": "RubricDesk",
+        "publisher": null,
+        "displayNamePattern": null
+      },
+      "tagPattern": "v{version}",
+      "assetNamePattern": "RubricDesk_{version}_x64-setup.exe",
+      "requiredAssets": [
+        "SHA256SUMS"
       ]
     }
   ]

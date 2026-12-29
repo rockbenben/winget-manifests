@@ -401,23 +401,25 @@
         "QuickText keeps your snippets in the system tray and expands them wherever you type.",
         "",
         "Recall a snippet by pinyin or abbreviation and it lands at the cursor - no window switching, no clipboard round trip.",
-        "Portable: unzip and run, no installer, no service."
+        "Available as an x64 installer or standalone x64 and ARM64 portable builds."
       ],
       "tags": [
         "tray",
+        "snippet",
         "snippets",
         "text-expander",
         "productivity",
-        "clipboard"
+        "clipboard",
+        "pinyin"
       ],
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "zip",
         "nestedInstallerType": "portable",
         "relativeFilePath": "QuickText.exe",
-        "assetName": "QuickText-v1.6.0-win-x64.zip",
-        "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-win-x64.zip",
-        "sha256": "5422A34D25DAD2724E96332E69737B67AD5FAD7E360A3DF907F862FC4D6B2076"
+        "assetName": "QuickText-v1.6.0-win-x64-winget.zip",
+        "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-win-x64-winget.zip",
+        "sha256": "57889F1CB91FC7AF47CF7FFA6F9E5876F4D176E49D7FE026A48639CC45C44B67"
       },
       "arp": null,
       "tagPattern": "v{version}",
@@ -437,9 +439,31 @@
           "architectures": [
             "arm64"
           ],
-          "assetName": "QuickText-v1.6.0-win-arm64.zip",
-          "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-win-arm64.zip",
-          "sha256": "B5745053602FCE5CD4B3E7053B12128F659A20145AD8B474C13D0CC72B39BEBD"
+          "assetName": "QuickText-v1.6.0-win-arm64-winget.zip",
+          "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-win-arm64-winget.zip",
+          "sha256": "D52F0C142748A9A362A58AD51C50FF7E760F9C416E73C7E841CBEDAD6B43C191"
+        }
+      ],
+      "assetOverrides": {
+        "1.6.0": {
+          "QuickText-v1.6.0-win-x64.zip": "QuickText-v1.6.0-win-x64-winget.zip",
+          "QuickText-v1.6.0-win-arm64.zip": "QuickText-v1.6.0-win-arm64-winget.zip"
+        }
+      },
+      "additionalInstallers": [
+        {
+          "type": "inno",
+          "architectures": [
+            "x64"
+          ],
+          "assetNamePattern": "QuickText-v{version}-setup.exe",
+          "assetName": "QuickText-v1.6.0-setup.exe",
+          "url": "https://github.com/rockbenben/QuickText/releases/download/v1.6.0/QuickText-v1.6.0-setup.exe",
+          "sha256": "5DEC881C27AED3C0AE4016FDB02AA401DE40531753496820B966BE107725130C",
+          "arp": {
+            "productCode": "{E8125AE1-BB4A-441C-8EB6-C098323E0914}_is1",
+            "displayName": "QuickText"
+          }
         }
       ]
     },

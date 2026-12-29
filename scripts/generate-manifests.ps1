@@ -61,12 +61,13 @@ foreach ($p in $cfg.packages) {
   $il.Add('Platform:')
   $il.Add('- Windows.Desktop')
   $il.Add("MinimumOSVersion: $($p.minimumOSVersion)")
-  if ($p.installer.type -eq 'zip') {
+  $mixed = @($p.additionalInstallers | Where-Object { $_ }).Count -gt 0
+  if (-not $mixed -and $p.installer.type -eq 'zip') {
     $il.Add('InstallerType: zip')
     $il.Add("NestedInstallerType: $($p.installer.nestedInstallerType)")
     $il.Add('NestedInstallerFiles:')
     $il.Add("- RelativeFilePath: $($p.installer.relativeFilePath)")
-  } else {
+  } elseif (-not $mixed) {
     $il.Add("InstallerType: $($p.installer.type)")
     $il.Add('UpgradeBehavior: install')
   }
@@ -79,22 +80,34 @@ foreach ($p in $cfg.packages) {
     }
   }
   $il.Add('Installers:')
-  $installers = @($p.installer) + @($p.installerVariants | Where-Object { $_ })
+  # Additional installer technologies retain their own type, scope and ARP identity.
+  $installers = @($p.additionalInstallers | Where-Object { $_ }) + @($p.installer) + @($p.installerVariants | Where-Object { $_ })
   foreach ($installer in $installers) {
+    $type = if ($installer.type) { $installer.type } else { $p.installer.type }
+    $arp = if ($installer.arp) { $installer.arp } else { $p.arp }
+    if (-not $installer.url -or $installer.sha256 -notmatch '^[0-9a-fA-F]{64}$') { throw "Invalid installer variant for $($p.id)" }
     $architectures = @($installer.architectures)
     if (-not $architectures.Count -or -not $architectures[0]) { $architectures = @('x64') }
     foreach ($architecture in $architectures) {
       $il.Add("- Architecture: $architecture")
-      if ($p.installer.type -ne 'zip') { $il.Add('  Scope: user') }
+      if ($mixed) {
+        $il.Add("  InstallerType: $type")
+        if ($type -eq 'zip') {
+          $il.Add("  NestedInstallerType: $($p.installer.nestedInstallerType)")
+          $il.Add('  NestedInstallerFiles:')
+          $il.Add("  - RelativeFilePath: $($p.installer.relativeFilePath)")
+        } else { $il.Add('  UpgradeBehavior: install') }
+      }
+      if ($type -ne 'zip') { $il.Add('  Scope: user') }
       $il.Add("  InstallerUrl: $($installer.url)")
       $il.Add("  InstallerSha256: $($installer.sha256)")
-      if ($p.arp) {
+      if ($arp) {
         # Inno uses {GUID}_is1; a leading brace is YAML flow-map syntax.
-        $productCode = if ($p.arp.productCode -match '^[{\[]') { Quote $p.arp.productCode } else { $p.arp.productCode }
+        $productCode = if ($arp.productCode -match '^[{\[]') { Quote $arp.productCode } else { $arp.productCode }
         $il.Add("  ProductCode: $productCode")
         $il.Add('  AppsAndFeaturesEntries:')
-        $il.Add("  - DisplayName: $($p.arp.displayName)")
-        if ($p.arp.publisher) { $il.Add("    Publisher: $($p.arp.publisher)") }
+        $il.Add("  - DisplayName: $($arp.displayName)")
+        if ($arp.publisher) { $il.Add("    Publisher: $($arp.publisher)") }
         $il.Add("    ProductCode: $productCode")
       }
     }

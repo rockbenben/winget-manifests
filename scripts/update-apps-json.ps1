@@ -117,6 +117,13 @@ function Select-TargetVersion([string]$current, [string[]]$published, [string[]]
   return ($releases | Where-Object { (Compare-Version $_ $maxPublished) -gt 0 } | Select-Object -First 1)
 }
 
+function Resolve-AssetName($package, [string]$version, [string]$pattern) {
+  $name = $pattern -replace '\{version\}', $version
+  $override = $package.assetOverrides.$version.$name
+  if ($override) { return $override }
+  return $name
+}
+
 function Get-AssetSha256($asset) {
   if ($asset.digest -and $asset.digest -match '^sha256:([0-9a-fA-F]{64})$') { return $Matches[1].ToUpper() }
   # fallback: download and hash locally
@@ -150,8 +157,8 @@ foreach ($p in $cfg.packages) {
     if (-not $rel.tag_name.StartsWith($prefix)) { continue }
     $v = $rel.tag_name.Substring($prefix.Length)
     if (-not $v) { continue }
-    $requiredNames = @($p.assetNamePattern) + @($p.requiredAssets | Where-Object { $_ })
-    $missing = @($requiredNames | ForEach-Object { $_ -replace '\{version\}', $v } | Where-Object { $_ -notin @($rel.assets.name) })
+    $requiredNames = @($p.assetNamePattern) + @($p.requiredAssets | Where-Object { $_ }) + @($p.additionalInstallers.assetNamePattern | Where-Object { $_ })
+    $missing = @($requiredNames | ForEach-Object { Resolve-AssetName $p $v $_ } | Where-Object { $_ -notin @($rel.assets.name) })
     if ($missing.Count) { continue }
     $candidates += [pscustomobject]@{ version = $v; tag = $rel.tag_name; release = $rel }
   }
@@ -180,7 +187,7 @@ foreach ($p in $cfg.packages) {
   }
   $rel = $entry.release
 
-  $assetName = ($p.assetNamePattern -replace '\{version\}', $target)
+  $assetName = Resolve-AssetName $p $target $p.assetNamePattern
   $asset = @($rel.assets) | Where-Object { $_.name -eq $assetName } | Select-Object -First 1
   if (-not $asset) {
     Write-Host "  release $($entry.tag) has no asset named '$assetName' (assets: $((@($rel.assets) | ForEach-Object { $_.name }) -join ', ')), skipping"
@@ -191,7 +198,7 @@ foreach ($p in $cfg.packages) {
   $missingRegisteredArchitecture = $false
   if ($p.architecturePatterns) {
     foreach ($property in $p.architecturePatterns.PSObject.Properties) {
-      $variantName = $property.Value -replace '\{version\}', $target
+      $variantName = Resolve-AssetName $p $target $property.Value
       $variant = @($rel.assets) | Where-Object name -eq $variantName | Select-Object -First 1
       if ($variant) {
         $variants += [pscustomobject]@{ architectures = @($property.Name); assetName = $variantName; url = $variant.browser_download_url; sha256 = (Get-AssetSha256 $variant) }
@@ -206,6 +213,14 @@ foreach ($p in $cfg.packages) {
   }
   if ($p.architecturePatterns) { $p | Add-Member -NotePropertyName installerVariants -NotePropertyValue @($variants) -Force }
 
+  foreach ($extra in @($p.additionalInstallers | Where-Object { $_ })) {
+    $extraName = Resolve-AssetName $p $target $extra.assetNamePattern
+    $extraAsset = @($rel.assets) | Where-Object name -eq $extraName | Select-Object -First 1
+    if (-not $extraAsset) { throw "Missing required installer: $extraName" }
+    $extra.assetName = $extraName
+    $extra.url = $extraAsset.browser_download_url
+    $extra.sha256 = Get-AssetSha256 $extraAsset
+  }
   $sha = Get-AssetSha256 $asset
   $releaseDate = ([datetime]$rel.published_at).ToString('yyyy-MM-dd')
 

@@ -54,6 +54,38 @@ try {
             throw "Incomplete release was selected: $scenario"
         }
     }
+    # A same-version archive replacement must survive pending-version retries without changing future asset names.
+    foreach ($scenario in 'overridden', 'future-standard', 'missing-setup') {
+        $package = New-Package
+        $overrideVersion = if ($scenario -eq 'overridden') { '0.2.0' } else { '0.1.0' }
+        $package | Add-Member assetOverrides ([pscustomobject]@{$overrideVersion=[pscustomobject]@{'Tool-0.2.0-x64.zip'='Tool-0.2.0-x64-fixed.zip';'Tool-0.2.0-arm64.zip'='Tool-0.2.0-arm64-fixed.zip'}})
+        $package | Add-Member additionalInstallers @([pscustomobject]@{type='inno';architectures=@('x64');assetNamePattern='Tool-{version}-setup.exe';assetName='old.exe';url='https://example.com/old.exe';sha256=$hash})
+        $release = New-Release $true $true
+        if ($scenario -eq 'overridden') {
+            foreach ($asset in $release.assets) {
+                if ($asset.name -like '*.zip') {
+                    $asset.name = $asset.name -replace '\.zip$', '-fixed.zip'
+                    $asset.browser_download_url = "https://example.com/$($asset.name)"
+                }
+            }
+        }
+        if ($scenario -ne 'missing-setup') {
+            $release.assets += [pscustomobject]@{name='Tool-0.2.0-setup.exe';digest="sha256:$hash";browser_download_url='https://example.com/Tool-0.2.0-setup.exe'}
+        }
+        $global:WingetReadinessReleases = @($release)
+        Write-Config $package
+        & "$PSScriptRoot/update-apps-json.ps1" -ConfigPath "$root/apps.json" -PendingFile "$root/pending.json"
+        $updated = (Get-Content "$root/apps.json" -Raw | ConvertFrom-Json).packages[0]
+        if ($scenario -eq 'missing-setup') {
+            if ($updated.version -ne '0.1.0') { throw 'Incomplete mixed installer release was selected' }
+            continue
+        }
+        $suffix = if ($scenario -eq 'overridden') { '-fixed.zip' } else { '.zip' }
+        if ($updated.version -ne '0.2.0' -or $updated.installer.assetName -ne "Tool-0.2.0-x64$suffix" -or $updated.installerVariants[0].assetName -ne "Tool-0.2.0-arm64$suffix" -or $updated.additionalInstallers[0].assetName -ne 'Tool-0.2.0-setup.exe') { throw "Mixed installer asset selection failed: $scenario" }
+        & "$PSScriptRoot/update-apps-json.ps1" -ConfigPath "$root/apps.json" -PendingFile "$root/pending.json"
+        $retried = (Get-Content "$root/apps.json" -Raw | ConvertFrom-Json).packages[0]
+        if ($retried.installer.assetName -ne $updated.installer.assetName -or $retried.installerVariants[0].assetName -ne $updated.installerVariants[0].assetName) { throw 'Pending retried with wrong assets' }
+    }
     $live = Get-Content "$PSScriptRoot/../apps.json" -Raw | ConvertFrom-Json
     $selected = @($live.packages | Where-Object id -in @('rockbenben.QuickText','rockbenben.StashBay','rockbenben.LifeGuide'))
     $lifePackage = $selected | Where-Object id -eq 'rockbenben.LifeGuide'
@@ -61,6 +93,8 @@ try {
     @{packages=$selected} | ConvertTo-Json -Depth 12 | Set-Content "$root/generation.json" -Encoding utf8
     & "$PSScriptRoot/generate-manifests.ps1" -ConfigPath "$root/generation.json" -OutRoot "$root/output"
     if (Test-Path "$root/output/StashBay") { throw 'An unpublished package generated a manifest' }
+    $quick = Get-Content "$root/output/QuickText/$((($selected | Where-Object id -eq 'rockbenben.QuickText').version))/rockbenben.QuickText.installer.yaml" -Raw
+    if ($quick -notmatch 'InstallerType: inno' -or ([regex]::Matches($quick, '  InstallerType: zip')).Count -ne 2 -or ([regex]::Matches($quick, 'NestedInstallerType: portable')).Count -ne 2 -or $quick -notmatch 'Architecture: arm64' -or ([regex]::Matches($quick, '  Scope: user')).Count -ne 1) { throw 'Mixed installer types were not isolated per architecture' }
     $manifest = Get-Content "$root/output/LifeGuide/$($lifePackage.version)/rockbenben.LifeGuide.installer.yaml" -Raw
     if ($manifest -notmatch 'Architecture: arm64' -or $manifest -notmatch 'InstallerType: nullsoft') { throw 'Universal installer architectures were lost' }
     $pendingPackage = $selected | Where-Object id -eq 'rockbenben.StashBay'

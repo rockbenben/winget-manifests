@@ -154,3 +154,11 @@ release job:
   workflow file makes the whole file fail to parse.
 - A pull request only merges once a winget maintainer approves it and runs the publish pipeline, so
   opening the pull request is the last automated step, not the last step.
+
+## Release readiness and supported installer types
+
+The three desktop registrations reviewed here use one submission path in this repository. QuickText retains its existing self-contained ZIP installer type. Its architecturePatterns entry adds native ARM64 when that asset appears in a complete release, while an already supported architecture must remain available in later versions. Life Guide uses its dual-architecture NSIS installer. StashBay is registered with Inno metadata and empty release fields until its public repository and assets are available; the generator skips such pending registrations.
+
+requiredAssets gates release selection before a version or hash is changed. This matters for direct public uploads, where assets arrive over several jobs. SHA256SUMS and the listed update manifests mark completion. Framework-dependent ZIPs remain alternative downloads and are excluded from the selected winget installer.
+
+The generator preserves InstallerType, publisher, ARP identity and architecture entries. The optional Filter parameter limits local generation to one package. Run scripts/test-release-readiness.ps1 to exercise incomplete releases, ARM64 continuity and pending/Inno generation using local API fixtures. Existing manifests may be validated with winget validate. Actual submission still uses the existing scheduled workflow and its WINGET_TOKEN.

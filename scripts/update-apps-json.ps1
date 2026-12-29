@@ -149,6 +149,9 @@ foreach ($p in $cfg.packages) {
     if (-not $rel.tag_name.StartsWith($prefix)) { continue }
     $v = $rel.tag_name.Substring($prefix.Length)
     if (-not $v) { continue }
+    $requiredNames = @($p.assetNamePattern) + @($p.requiredAssets | Where-Object { $_ })
+    $missing = @($requiredNames | ForEach-Object { $_ -replace '\{version\}', $v } | Where-Object { $_ -notin @($rel.assets.name) })
+    if ($missing.Count) { continue }
     $candidates += [pscustomobject]@{ version = $v; tag = $rel.tag_name; release = $rel }
   }
   $candidates = @($candidates | Sort-Object -Property @{ Expression = {
@@ -183,6 +186,25 @@ foreach ($p in $cfg.packages) {
     continue
   }
 
+  $variants = @()
+  $missingRegisteredArchitecture = $false
+  if ($p.architecturePatterns) {
+    foreach ($property in $p.architecturePatterns.PSObject.Properties) {
+      $variantName = $property.Value -replace '\{version\}', $target
+      $variant = @($rel.assets) | Where-Object name -eq $variantName | Select-Object -First 1
+      if ($variant) {
+        $variants += [pscustomobject]@{ architectures = @($property.Name); assetName = $variantName; url = $variant.browser_download_url; sha256 = (Get-AssetSha256 $variant) }
+      } elseif (@($p.installerVariants.architectures) -contains $property.Name) {
+        $missingRegisteredArchitecture = $true
+      }
+    }
+  }
+  if ($missingRegisteredArchitecture) {
+    Write-Host "  a previously supported architecture is missing, skipping"
+    continue
+  }
+  if ($p.architecturePatterns) { $p | Add-Member -NotePropertyName installerVariants -NotePropertyValue @($variants) -Force }
+
   $sha = Get-AssetSha256 $asset
   $releaseDate = ([datetime]$rel.published_at).ToString('yyyy-MM-dd')
 
@@ -206,7 +228,7 @@ foreach ($p in $cfg.packages) {
 # and a run on Windows does not leave the working tree with different line endings.
 $json = ($cfg | ConvertTo-Json -Depth 12) -replace "`r`n", "`n"
 [System.IO.File]::WriteAllText($ConfigPath, $json, $utf8NoBom)
-$pendingJson = ($pending | ConvertTo-Json -Depth 6) -replace "`r`n", "`n"
+$pendingJson = (ConvertTo-Json -InputObject @($pending) -Depth 6) -replace "`r`n", "`n"
 [System.IO.File]::WriteAllText($PendingFile, $pendingJson, $utf8NoBom)
 
 Write-Host ''

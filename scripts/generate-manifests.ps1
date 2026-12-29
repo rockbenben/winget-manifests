@@ -1,6 +1,7 @@
 param(
   [string]$ConfigPath,
-  [string]$OutRoot
+  [string]$OutRoot,
+  [string]$Filter = ''
 )
 
 # Regenerates every winget manifest from apps.json.
@@ -27,6 +28,12 @@ function Quote([string]$s) {
 }
 
 foreach ($p in $cfg.packages) {
+  if ($Filter -and $p.id -ne $Filter) { continue }
+  if (-not $p.version) {
+    Write-Output "pending public release: $($p.id)"
+    continue
+  }
+  if (-not $p.installer.url -or $p.installer.sha256 -notmatch '^[0-9a-fA-F]{64}$') { throw "Invalid installer URL or SHA256 for $($p.id)" }
   $pkgDir = Join-Path $OutRoot $p.folder
   $dir = Join-Path $pkgDir $p.version
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
@@ -60,22 +67,35 @@ foreach ($p in $cfg.packages) {
     $il.Add('NestedInstallerFiles:')
     $il.Add("- RelativeFilePath: $($p.installer.relativeFilePath)")
   } else {
-    $il.Add('InstallerType: nullsoft')
+    $il.Add("InstallerType: $($p.installer.type)")
     $il.Add('UpgradeBehavior: install')
   }
-  $il.Add('Installers:')
-  $il.Add('- Architecture: x64')
-  if ($p.installer.type -ne 'zip') {
-    $il.Add('  Scope: user')
+  $dependencies = @($p.packageDependencies | Where-Object { $_ })
+  if ($dependencies.Count -gt 0) {
+    $il.Add('Dependencies:')
+    $il.Add('  PackageDependencies:')
+    foreach ($dependency in $dependencies) {
+      $il.Add("  - PackageIdentifier: $dependency")
+    }
   }
-  $il.Add("  InstallerUrl: $($p.installer.url)")
-  $il.Add("  InstallerSha256: $($p.installer.sha256)")
-  if ($p.arp) {
-    $il.Add("  ProductCode: $($p.arp.productCode)")
-    $il.Add('  AppsAndFeaturesEntries:')
-    $il.Add("  - DisplayName: $($p.arp.displayName)")
-    $il.Add("    Publisher: $($p.arp.publisher)")
-    $il.Add("    ProductCode: $($p.arp.productCode)")
+  $il.Add('Installers:')
+  $installers = @($p.installer) + @($p.installerVariants | Where-Object { $_ })
+  foreach ($installer in $installers) {
+    $architectures = @($installer.architectures)
+    if (-not $architectures.Count -or -not $architectures[0]) { $architectures = @('x64') }
+    foreach ($architecture in $architectures) {
+      $il.Add("- Architecture: $architecture")
+      if ($p.installer.type -ne 'zip') { $il.Add('  Scope: user') }
+      $il.Add("  InstallerUrl: $($installer.url)")
+      $il.Add("  InstallerSha256: $($installer.sha256)")
+      if ($p.arp) {
+        $il.Add("  ProductCode: $($p.arp.productCode)")
+        $il.Add('  AppsAndFeaturesEntries:')
+        $il.Add("  - DisplayName: $($p.arp.displayName)")
+        $il.Add("    Publisher: $($p.arp.publisher)")
+        $il.Add("    ProductCode: $($p.arp.productCode)")
+      }
+    }
   }
   $il.Add("ReleaseDate: $($p.releaseDate)")
   $il.Add('ManifestType: installer')
@@ -89,9 +109,11 @@ foreach ($p in $cfg.packages) {
   $ll.Add("PackageIdentifier: $($p.id)")
   $ll.Add("PackageVersion: $($p.version)")
   $ll.Add('PackageLocale: en-US')
-  $ll.Add('Publisher: rockbenben')
+  $publisher = if ($p.publisher) { $p.publisher } else { 'rockbenben' }
+  $ll.Add("Publisher: $publisher")
   $ll.Add('PublisherUrl: https://github.com/rockbenben')
   $ll.Add("PublisherSupportUrl: https://github.com/rockbenben/$repoName/issues")
+  if ($p.privacyUrl) { $ll.Add("PrivacyUrl: $($p.privacyUrl)") }
   $ll.Add('Author: rockbenben')
   $ll.Add("PackageName: $($p.name)")
   $ll.Add("PackageUrl: https://github.com/rockbenben/$repoName")
@@ -102,7 +124,9 @@ foreach ($p in $cfg.packages) {
   $ll.Add("Moniker: $($p.moniker)")
   $ll.Add('Tags:')
   foreach ($t in $p.tags) { $ll.Add("- $t") }
-  $ll.Add("ReleaseNotesUrl: https://github.com/rockbenben/$repoName/releases")
+  $releaseNotesUrl = "https://github.com/$($p.repo)/releases"
+  if ($p.tag) { $releaseNotesUrl += "/tag/$([uri]::EscapeDataString([string]$p.tag))" }
+  $ll.Add("ReleaseNotesUrl: $releaseNotesUrl")
   $ll.Add('ManifestType: defaultLocale')
   $ll.Add('ManifestVersion: 1.12.0')
   [System.IO.File]::WriteAllText((Join-Path $dir "$($p.id).locale.en-US.yaml"), ($ll -join "`n") + "`n", $utf8NoBom)

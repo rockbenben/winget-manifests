@@ -40,6 +40,12 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Test release readiness and manifest generation
+        shell: pwsh
+        run: |
+          ./scripts/test-release-readiness.ps1
+          ./scripts/test-manifest-submission.ps1
+
       - name: Detect new app releases
         id: detect
         shell: pwsh

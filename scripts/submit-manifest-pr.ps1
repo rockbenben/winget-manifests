@@ -46,7 +46,7 @@ function Invoke-Gh([string[]]$GhArgs, [int]$Retries = 4) {
     $code = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     if ($code -eq 0) { return $out }
-    Start-Sleep -Seconds (3 * $i)
+    if ($i -lt $Retries) { Start-Sleep -Seconds (3 * $i) }
   }
   throw "gh failed after $Retries attempts: $($out.Substring(0, [Math]::Min(300, $out.Length)))"
 }
@@ -89,17 +89,18 @@ function Compare-Version([string]$a, [string]$b) {
   return [math]::Sign($a.CompareTo($b))
 }
 
-$pending = Get-Content -LiteralPath $PendingFile -Raw -Encoding UTF8 | ConvertFrom-Json
+$pending = @(Get-Content -LiteralPath $PendingFile -Raw -Encoding UTF8 | ConvertFrom-Json)
 if (@($pending).Count -eq 0) { Write-Host 'nothing to submit'; exit 0 }
 
 $upstreamSha = (Invoke-Gh @('api', "repos/$Upstream/commits/master", '--jq', '.sha')).Trim()
+Write-Host "Submitting to $Fork from ${Upstream}:master at $upstreamSha"
 
 # The pull requests this account already opened against winget-pkgs, so a version that is
 # already in review is not submitted a second time.
 $myPrs = @((Invoke-Gh @('pr', 'list', '--repo', $Upstream, '--author', $owner, '--state', 'all',
   '--limit', '200', '--json', 'number,state,headRefName,closedAt')) | ConvertFrom-Json)
 
-foreach ($p in $pending) {
+function Submit-Package($p) {
   Write-Host "########## $($p.id) $($p.version)"
 
   $dirPath = "manifests/r/rockbenben/$($p.folder)/$($p.version)"
@@ -119,7 +120,7 @@ foreach ($p in $pending) {
 
   if ($open.Count -gt 0) {
     Write-Host "  pull request #$($open[0].number) for this version is already open, skipping"
-    continue
+    return
   }
 
   if ($closed.Count -gt 0) {
@@ -132,7 +133,7 @@ foreach ($p in $pending) {
       Write-Host "  pull request #$($closed[0].number) was closed before the package was in winget, submitting the version again as an update"
     } else {
       Write-Host "  pull request #$($closed[0].number) for this version was closed, leaving it to a human"
-      continue
+      return
     }
   }
 
@@ -141,12 +142,22 @@ foreach ($p in $pending) {
         try { [version]$_ } catch { [version]'0.0' } } } -Descending | Select-Object -First 1
     if ((Compare-Version $p.version $maxPublished) -le 0) {
       Write-Host "  version $($p.version) is not newer than the published $maxPublished, skipping"
-      continue
+      return
     }
   }
 
   $branch = "$owner.$($p.folder)-$($p.version)-$([guid]::NewGuid().ToString())"
-  Invoke-Gh @('api', '--method', 'POST', "repos/$Fork/git/refs", '-f', "ref=refs/heads/$branch", '-f', "sha=$upstreamSha") | Out-Null
+  $endpoint = "repos/$Fork/git/refs"
+  try {
+    Invoke-Gh @('api', '--method', 'POST', $endpoint, '-f', "ref=refs/heads/$branch", '-f', "sha=$upstreamSha") | Out-Null
+  } catch {
+    $createError = $_.Exception.Message
+    # Read-only follow-up using the same actor and exact SHA. Being able to read
+    # the object does not prove GitHub will allow creating a ref to it.
+    $forkSha = Invoke-GhOptional @('api', "repos/$Fork/git/commits/$upstreamSha", '--jq', '.sha')
+    $visible = if ($forkSha -and $forkSha.Trim() -eq $upstreamSha) { 'yes' } else { 'not confirmed' }
+    throw "POST $endpoint failed for base $upstreamSha (exact commit visible from fork: $visible). $createError"
+  }
   Write-Host "  branch $branch"
 
   $existing = @()
@@ -192,6 +203,22 @@ Generated automatically by the winget manifest auto-update workflow from apps.js
               '-f', "head=$owner`:$branch", '-f', 'base=master', '-f', "body=$body")
   $pr = Invoke-Gh $prArgs | ConvertFrom-Json
   Write-Host "  PR: $($pr.html_url)"
+}
+
+# Keep processing unrelated packages, but report a failed workflow when any
+# submission failed. A later run checks open PRs before retrying.
+$failures = [System.Collections.Generic.List[string]]::new()
+foreach ($p in $pending) {
+  try {
+    Submit-Package $p
+  } catch {
+    $label = "$($p.id) $($p.version)"
+    $failures.Add($label)
+    Write-Warning "$label failed: $($_.Exception.Message)"
+  }
+}
+if ($failures.Count -gt 0) {
+  throw "WinGet submission failed for: $($failures -join ', ')"
 }
 
 # The runner's pwsh shell turns the script's exit code into the step's exit code, and the last

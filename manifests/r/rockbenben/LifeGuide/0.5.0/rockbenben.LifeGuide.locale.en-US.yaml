@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+
+PackageIdentifier: rockbenben.LifeGuide
+PackageVersion: 0.5.0
+PackageLocale: en-US
+Publisher: benson
+PublisherUrl: https://github.com/rockbenben
+PublisherSupportUrl: https://github.com/rockbenben/life-guide/issues
+Author: rockbenben
+PackageName: 生活指南
+PackageUrl: https://github.com/rockbenben/life-guide
+License: MIT
+ShortDescription: "Local-first life guide with routines, reminders and an offline handbook"
+Description: |-
+  生活指南 provides an offline handbook, routines and local reminders.
+Moniker: life-guide
+Tags:
+- productivity
+- reminders
+- offline
+ReleaseNotesUrl: https://github.com/rockbenben/life-guide/releases
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0

@@ -1,5 +1,4 @@
 {
-  "$schema": "./apps.schema.json",
   "description": "Single source of truth for every winget package published from the rockbenben publisher. The auto-update workflow edits the version/url/sha256/releaseDate/arpDisplayName fields here when an app ships a new release, then regenerates the manifests and opens the pull request against microsoft/winget-pkgs.",
   "packages": [
     {
@@ -159,6 +158,7 @@
       "releaseDate": "2026-10-12",
       "moniker": "rclone-deck",
       "name": "rclone-deck",
+      "packageDependencies": ["Rclone.Rclone"],
       "shortDescription": "Two-way R2 / S3 sync panel that runs only on your own computer",
       "description": [
         "rclone-deck is a two-way R2 / S3 sync panel that runs only on your own machine.",
@@ -197,6 +197,7 @@
       "releaseDate": "2026-09-17",
       "moniker": "subtitle-translator",
       "name": "SubtitleTranslator",
+      "privacyUrl": "https://github.com/rockbenben/subtitle-translator/blob/main/PRIVACY.md",
       "shortDescription": "Translate a whole season of subtitles in one pass - timing untouched",
       "description": [
         "SubtitleTranslator translates a whole season of subtitles in one pass.",
@@ -374,7 +375,105 @@
       },
       "arp": null,
       "tagPattern": "v{version}",
-      "assetNamePattern": "QuickText-v{version}-win-x64.zip"
+      "assetNamePattern": "QuickText-v{version}-win-x64.zip",
+      "requiredAssets": [
+        "SHA256SUMS.txt",
+        "QuickText-v{version}-setup.exe",
+        "QuickText-v{version}-win-x64-needs-dotnet10.zip",
+        "QuickText-v{version}-win-arm64.zip",
+        "QuickText-v{version}-win-arm64-needs-dotnet10.zip"
+      ],
+      "architecturePatterns": {
+        "arm64": "QuickText-v{version}-win-arm64.zip"
+      }
+    },
+    {
+      "id": "rockbenben.LifeGuide",
+      "repo": "rockbenben/life-guide",
+      "folder": "LifeGuide",
+      "version": "0.5.0",
+      "tag": "v0.5.0",
+      "releaseDate": "2026-11-09",
+      "moniker": "life-guide",
+      "name": "生活指南",
+      "publisher": "benson",
+      "shortDescription": "Local-first life guide with routines, reminders and an offline handbook",
+      "description": [
+        "生活指南 provides an offline handbook, routines and local reminders."
+      ],
+      "tags": [
+        "productivity",
+        "reminders",
+        "offline"
+      ],
+      "minimumOSVersion": "10.0.0.0",
+      "installer": {
+        "type": "nullsoft",
+        "architectures": [
+          "x64",
+          "arm64"
+        ],
+        "assetName": "LifeGuide-Setup-0.5.0.exe",
+        "url": "https://github.com/rockbenben/life-guide/releases/download/v0.5.0/LifeGuide-Setup-0.5.0.exe",
+        "sha256": "2262C3960D614706317233C932EEE68B3C02F6C7841374803251FE44F256C361"
+      },
+      "arp": {
+        "productCode": "55019d2e-314d-5ff2-9c09-46fe4c2daa48",
+        "displayName": "生活指南 0.5.0",
+        "publisher": "benson",
+        "displayNamePattern": "生活指南 {version}"
+      },
+      "tagPattern": "v{version}",
+      "assetNamePattern": "LifeGuide-Setup-{version}.exe",
+      "requiredAssets": [
+        "SHA256SUMS",
+        "latest.yml",
+        "latest-mac.yml",
+        "latest-linux.yml",
+        "latest-linux-arm64.yml"
+      ]
+    },
+    {
+      "id": "rockbenben.StashBay",
+      "repo": "rockbenben/048-stashbay",
+      "folder": "StashBay",
+      "version": "",
+      "tag": "",
+      "releaseDate": "",
+      "moniker": "stashbay",
+      "name": "StashBay",
+      "publisher": "StashBay",
+      "shortDescription": "Local Windows file staging shelf and workbench",
+      "description": [
+        "Keep files on a local shelf, move them between folders, and undo changes."
+      ],
+      "tags": [
+        "files",
+        "productivity",
+        "offline"
+      ],
+      "minimumOSVersion": "10.0.0.0",
+      "installer": {
+        "type": "inno",
+        "assetName": "",
+        "url": "",
+        "sha256": ""
+      },
+      "arp": {
+        "productCode": "{6F3B9A21-7C64-4E2C-9E9B-2E4B1C7A5D31}_is1",
+        "displayName": "StashBay",
+        "publisher": "StashBay",
+        "displayNamePattern": null
+      },
+      "tagPattern": "v{version}",
+      "assetNamePattern": "StashBay-v{version}-setup.exe",
+      "requiredAssets": [
+        "SHA256SUMS.txt",
+        "StashBay-v{version}-win-x64.zip",
+        "StashBay-v{version}-win-arm64.zip",
+        "StashBay-v{version}-win-x64-needs-dotnet10.zip",
+        "StashBay-v{version}-win-arm64-needs-dotnet10.zip"
+      ]
     }
   ]
 }

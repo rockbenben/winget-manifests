@@ -162,3 +162,7 @@ The three desktop registrations reviewed here use one submission path in this re
 requiredAssets gates release selection before a version or hash is changed. This matters for direct public uploads, where assets arrive over several jobs. SHA256SUMS and the listed update manifests mark completion. Framework-dependent ZIPs remain alternative downloads and are excluded from the selected winget installer.
 
 The generator preserves InstallerType, publisher, ARP identity and architecture entries. The optional Filter parameter limits local generation to one package. Run scripts/test-release-readiness.ps1 to exercise incomplete releases, ARM64 continuity and pending/Inno generation using local API fixtures. Existing manifests may be validated with winget validate. Actual submission still uses the existing scheduled workflow and its WINGET_TOKEN.
+
+## Temporary holds
+
+Set `paused: true` on a package in apps.json to skip both release detection and PR submission. Remove the flag to resume. Manual workflow dispatch accepts a comma-separated list of package identifiers. The submitter synchronizes a clean fork master with upstream only before the first new branch; it refuses a divergent fork and never force-pushes.

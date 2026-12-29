@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: 'Only check this package identifier, for example rockbenben.Clockwork. Leave empty to check all.'
+        description: 'Only check these comma-separated package identifiers. Leave empty to check all unpaused packages.'
         required: false
         type: string
   repository_dispatch:
@@ -107,8 +107,7 @@ jobs:
             $dir = Join-Path 'manifests/r/rockbenben' (Join-Path $p.folder $p.version)
             Write-Host "validating $dir"
             if (-not $hasWinget) {
-              Write-Host 'winget is not available on this runner, skipping the local schema check'
-              continue
+              throw 'winget is not available on this runner; cannot attest manifest validation'
             }
             # winget reports warnings on stderr and some runner builds also exit non-zero for a
             # warning alone. Redirecting stderr into the pipeline under Stop turns those

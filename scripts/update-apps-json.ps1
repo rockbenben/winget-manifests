@@ -132,7 +132,8 @@ $cfg = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Js
 $pending = @()
 
 foreach ($p in $cfg.packages) {
-  if ($Filter -and $p.id -ne $Filter) { continue }
+  if ($p.paused -eq $true) { Write-Host "paused: $($p.id)"; continue }
+  if ($Filter -and $p.id -notin @($Filter -split ',' | ForEach-Object { $_.Trim() })) { continue }
   Write-Host "checking $($p.id) (published $($p.version))"
 
   try {

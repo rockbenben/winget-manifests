@@ -36,8 +36,9 @@ function New-Release([bool]$complete, [bool]$arm64) {
 }
 
 try {
-    foreach ($scenario in 'incomplete', 'ready', 'missing-required-zip', 'missing-supported-arm64') {
+    foreach ($scenario in 'incomplete', 'ready', 'missing-required-zip', 'missing-supported-arm64', 'paused') {
         $package = New-Package
+        if ($scenario -eq 'paused') { $package | Add-Member paused $true }
         if ($scenario -eq 'missing-required-zip') { $package.requiredAssets += 'Tool-{version}-arm64.zip' }
         if ($scenario -eq 'missing-supported-arm64') {
             $package | Add-Member installerVariants @([pscustomobject]@{architectures=@('arm64')})
@@ -66,7 +67,9 @@ try {
     $pendingPackage.version='0.1.0'; $pendingPackage.installer.url='https://example.com/setup.exe'; $pendingPackage.installer.sha256=$hash
     @{packages=@($pendingPackage)} | ConvertTo-Json -Depth 12 | Set-Content "$root/inno.json" -Encoding utf8
     & "$PSScriptRoot/generate-manifests.ps1" -ConfigPath "$root/inno.json" -OutRoot "$root/inno"
-    if ((Get-Content "$root/inno/StashBay/0.1.0/rockbenben.StashBay.installer.yaml" -Raw) -notmatch 'InstallerType: inno') { throw 'Inno was generated as another installer type' }
+    $inno = Get-Content "$root/inno/StashBay/0.1.0/rockbenben.StashBay.installer.yaml" -Raw
+    if ($inno -notmatch 'InstallerType: inno') { throw 'Inno was generated as another installer type' }
+    if ($inno -notmatch 'ProductCode: "\{[0-9A-Fa-f-]+\}_is1"') { throw 'Inno ProductCode must be quoted YAML' }
     Write-Host 'Release readiness, supported architectures, pending registration and installer-type checks passed.'
 } finally {
     $resolved = [IO.Path]::GetFullPath($root)

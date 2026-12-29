@@ -92,8 +92,26 @@ function Compare-Version([string]$a, [string]$b) {
 $pending = @(Get-Content -LiteralPath $PendingFile -Raw -Encoding UTF8 | ConvertFrom-Json)
 if (@($pending).Count -eq 0) { Write-Host 'nothing to submit'; exit 0 }
 
-$upstreamSha = (Invoke-Gh @('api', "repos/$Upstream/commits/master", '--jq', '.sha')).Trim()
-Write-Host "Submitting to $Fork from ${Upstream}:master at $upstreamSha"
+# Create refs from a commit reachable from the fork's own master. GitHub may
+# expose an upstream object to GET but reject POST /git/refs referencing it
+# before the fork has actually been synced. Sync once, lazily, never force.
+$script:forkBaseSha = $null
+function Get-ForkBase {
+  if ($script:forkBaseSha) { return $script:forkBaseSha }
+  $comparison = Invoke-Gh @('api', "repos/$Upstream/compare/master...${owner}:master") | ConvertFrom-Json
+  if ($comparison.ahead_by -ne 0 -or $comparison.status -notin @('identical','behind')) {
+    throw "Fork master has independent commits or cannot be compared; refusing to sync."
+  }
+  if ($comparison.status -eq 'behind') {
+    Invoke-Gh @('api','--method','POST',"repos/$Fork/merge-upstream",'-f','branch=master') | Out-Null
+  }
+  $script:forkBaseSha = (Invoke-Gh @('api',"repos/$Fork/git/ref/heads/master",'--jq','.object.sha')).Trim()
+  if ($script:forkBaseSha -notmatch '^[0-9a-fA-F]{40}$') { throw 'Could not resolve fork master SHA' }
+  Write-Host "Submitting to $Fork from its synced master at $script:forkBaseSha"
+  return $script:forkBaseSha
+}
+$settings = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$paused = @($settings.packages | Where-Object { $_.paused -eq $true } | ForEach-Object id)
 
 # The pull requests this account already opened against winget-pkgs, so a version that is
 # already in review is not submitted a second time.
@@ -102,6 +120,7 @@ $myPrs = @((Invoke-Gh @('pr', 'list', '--repo', $Upstream, '--author', $owner, '
 
 function Submit-Package($p) {
   Write-Host "########## $($p.id) $($p.version)"
+  if ($p.id -in $paused) { Write-Host "  paused, skipping"; return }
 
   $dirPath = "manifests/r/rockbenben/$($p.folder)/$($p.version)"
   $localDir = Join-Path (Join-Path $ManifestRoot $p.folder) $p.version
@@ -146,6 +165,13 @@ function Submit-Package($p) {
     }
   }
 
+  # Check existing open PRs by title from any contributor as well as our own branches.
+  $otherPrs = @((Invoke-Gh @('pr','list','--repo',$Upstream,'--state','open','--search',"$($p.id) in:title",'--limit','100','--json','number,title,headRefName')) | ConvertFrom-Json)
+  if (@($otherPrs | Where-Object { $_.title -match "(?i)(?<![\w.])$([regex]::Escape($p.id))(?![\w.])" }).Count -gt 0) {
+    Write-Host "  another pull request for $($p.id) is open, skipping"
+    return
+  }
+  $upstreamSha = Get-ForkBase
   $branch = "$owner.$($p.folder)-$($p.version)-$([guid]::NewGuid().ToString())"
   $endpoint = "repos/$Fork/git/refs"
   try {

@@ -18,7 +18,9 @@ function gh {
   $seen.Add($call)
   $global:LASTEXITCODE = 0
   switch -Regex ($call) {
-    '^api repos/fixture/upstream/commits/master ' { return $base }
+    '^api repos/fixture/upstream/compare/master\.\.\.fixture:master$' { return '{"ahead_by":0,"status":"behind"}' }
+    '^api --method POST repos/fixture/fork/merge-upstream ' { return '{"merge_type":"fast-forward"}' }
+    '^api repos/fixture/fork/git/ref/heads/master ' { return $base }
     '^pr list ' { return $knownPrs }
     '^api repos/fixture/upstream/contents/' { return '[{"type":"dir","name":"1.0.0"}]' }
     '^api --method POST repos/fixture/fork/git/refs .*ref=refs/heads/fixture\.Broken-' {
@@ -76,6 +78,7 @@ try {
   } catch { $failure = $_.Exception.Message }
   Assert-True ($failure -eq 'WinGet submission failed for: rockbenben.Broken 2.0.0') "Partial submission result: '$failure'; calls: $($seen -join '; ')"
   Assert-True (($seen -match '^api repos/fixture/fork/git/commits/').Count -eq 1) 'Ref failure did not probe fork visibility'
+  Assert-True (($seen -match '^api --method POST repos/fixture/fork/merge-upstream ').Count -eq 1) 'Fork was not synced exactly once'
   Assert-True (($seen -match '^api --method POST repos/fixture/upstream/pulls .*head=fixture:fixture\.Working-').Count -eq 1) 'Broken package blocked the later package'
 
   $seen.Clear()

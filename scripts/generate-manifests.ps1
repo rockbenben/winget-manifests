@@ -89,11 +89,13 @@ foreach ($p in $cfg.packages) {
       $il.Add("  InstallerUrl: $($installer.url)")
       $il.Add("  InstallerSha256: $($installer.sha256)")
       if ($p.arp) {
-        $il.Add("  ProductCode: $($p.arp.productCode)")
+        # Inno uses {GUID}_is1; a leading brace is YAML flow-map syntax.
+        $productCode = if ($p.arp.productCode -match '^[{\[]') { Quote $p.arp.productCode } else { $p.arp.productCode }
+        $il.Add("  ProductCode: $productCode")
         $il.Add('  AppsAndFeaturesEntries:')
         $il.Add("  - DisplayName: $($p.arp.displayName)")
-        $il.Add("    Publisher: $($p.arp.publisher)")
-        $il.Add("    ProductCode: $($p.arp.productCode)")
+        if ($p.arp.publisher) { $il.Add("    Publisher: $($p.arp.publisher)") }
+        $il.Add("    ProductCode: $productCode")
       }
     }
   }

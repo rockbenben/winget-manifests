@@ -42,9 +42,9 @@
       "id": "rockbenben.WindowShuttle",
       "repo": "rockbenben/WindowShuttle",
       "folder": "WindowShuttle",
-      "version": "1.0.1",
-      "tag": "v1.0.1",
-      "releaseDate": "2026-10-03",
+      "version": "1.1.1",
+      "tag": "v1.1.1",
+      "releaseDate": "2026-11-21",
       "moniker": "windowshuttle",
       "name": "WindowShuttle",
       "shortDescription": "Move windows between monitors without dragging - flick one across, or trade two screens whole",
@@ -65,9 +65,9 @@
         "type": "zip",
         "nestedInstallerType": "portable",
         "relativeFilePath": "WindowShuttle.exe",
-        "assetName": "WindowShuttle-v1.0.1-win-x64.zip",
-        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.0.1/WindowShuttle-v1.0.1-win-x64.zip",
-        "sha256": "13EBE65D8948D75A01AD67252F80141608D0B5DCA36BED5001483E46F1E15C76"
+        "assetName": "WindowShuttle-v1.1.1-win-x64.zip",
+        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.1.1/WindowShuttle-v1.1.1-win-x64.zip",
+        "sha256": "23E1ECEB03E9862489D300F8374C6C17F2F5B4C78D7F5A485A7E78AD081D35A5"
       },
       "arp": null,
       "tagPattern": "v{version}",
@@ -77,9 +77,9 @@
       "id": "rockbenben.RepoRadar",
       "repo": "rockbenben/repo-radar",
       "folder": "RepoRadar",
-      "version": "1.4.0",
-      "tag": "v1.4.0",
-      "releaseDate": "2026-09-27",
+      "version": "1.5.3",
+      "tag": "v1.5.3",
+      "releaseDate": "2026-11-20",
       "moniker": "repo-radar",
       "name": "repo-radar",
       "shortDescription": "Watches all your Git repos and surfaces the few that need you - local-first, tray-resident",
@@ -98,13 +98,13 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "repo-radar-1.4.0-x64-setup.exe",
-        "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.4.0/repo-radar-1.4.0-x64-setup.exe",
-        "sha256": "93F4B8BEF1CB13CAE9CE7EA4D1A257FA1B39EA58C8A3F33E0141A22044888D74"
+        "assetName": "repo-radar-1.5.3-x64-setup.exe",
+        "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.5.3/repo-radar-1.5.3-x64-setup.exe",
+        "sha256": "6742D7A530C20120CA8CEF7ED0A08722ED4DFFE7C172A9FB98552A5FC0591790"
       },
       "arp": {
         "productCode": "c22c52bc-3afa-5460-9659-015bb3ff9cae",
-        "displayName": "repo-radar 1.4.0",
+        "displayName": "repo-radar 1.5.3",
         "publisher": "rockbenben",
         "displayNamePattern": "repo-radar {version}"
       },
@@ -115,9 +115,9 @@
       "id": "rockbenben.Shuzhai",
       "repo": "rockbenben/shuzhai",
       "folder": "Shuzhai",
-      "version": "1.2.1",
-      "tag": "v1.2.1",
-      "releaseDate": "2026-10-19",
+      "version": "1.3.2",
+      "tag": "v1.3.2",
+      "releaseDate": "2026-11-24",
       "moniker": "shuzhai",
       "name": "Shuzhai",
       "shortDescription": "Your folder is your bookshelf: covers for txt novels, chapters, and where you left off",
@@ -136,13 +136,13 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "shuzhai-1.2.1-x64-setup.exe",
-        "url": "https://github.com/rockbenben/shuzhai/releases/download/v1.2.1/shuzhai-1.2.1-x64-setup.exe",
-        "sha256": "8CB744E61F1572024BBF4EDE55D2720A751AD1733F98E517B9D05ABF4B6D8F7B"
+        "assetName": "shuzhai-1.3.2-x64-setup.exe",
+        "url": "https://github.com/rockbenben/shuzhai/releases/download/v1.3.2/shuzhai-1.3.2-x64-setup.exe",
+        "sha256": "A40AB85F43B75269B6D3AD826602D57E207165D897BC90FC8F52703EDF0BA2F4"
       },
       "arp": {
         "productCode": "a2a4b670-7368-5d07-92e5-ecaabd05c681",
-        "displayName": "书斋 1.2.1",
+        "displayName": "书斋 1.3.2",
         "publisher": "rockbenben",
         "displayNamePattern": "书斋 {version}"
       },
@@ -153,9 +153,9 @@
       "id": "rockbenben.RcloneDeck",
       "repo": "rockbenben/rclone-deck",
       "folder": "RcloneDeck",
-      "version": "0.1.0",
-      "tag": "v0.1.0",
-      "releaseDate": "2026-10-12",
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "releaseDate": "2026-11-25",
       "moniker": "rclone-deck",
       "name": "rclone-deck",
       "packageDependencies": ["Rclone.Rclone"],
@@ -175,9 +175,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "rclone-deck_0.1.0_x64-setup.exe",
-        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.1.0/rclone-deck_0.1.0_x64-setup.exe",
-        "sha256": "21328156CC390E0C784A483CB74A26D9A8F1B229FB904959430127AADADB7C0C"
+        "assetName": "rclone-deck_0.3.0_x64-setup.exe",
+        "url": "https://github.com/rockbenben/rclone-deck/releases/download/v0.3.0/rclone-deck_0.3.0_x64-setup.exe",
+        "sha256": "2C27D22DE87D257C48B581FA10259911CD92BD73DB6A8A51E965898842F91E54"
       },
       "arp": {
         "productCode": "rclone-deck",
@@ -192,9 +192,9 @@
       "id": "rockbenben.SubtitleTranslator",
       "repo": "rockbenben/subtitle-translator",
       "folder": "SubtitleTranslator",
-      "version": "3.2.1",
-      "tag": "v3.2.1",
-      "releaseDate": "2026-09-17",
+      "version": "3.3.1",
+      "tag": "v3.3.1",
+      "releaseDate": "2026-12-07",
       "moniker": "subtitle-translator",
       "name": "SubtitleTranslator",
       "privacyUrl": "https://github.com/rockbenben/subtitle-translator/blob/main/PRIVACY.md",
@@ -214,9 +214,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "SubtitleTranslator_3.2.1_x64_setup.exe",
-        "url": "https://github.com/rockbenben/subtitle-translator/releases/download/v3.2.1/SubtitleTranslator_3.2.1_x64_setup.exe",
-        "sha256": "C495C682ABE1D6C9F09AC391833BEF576727C436DC9D32802FCD037293D1F518"
+        "assetName": "SubtitleTranslator_3.3.1_x64_setup.exe",
+        "url": "https://github.com/rockbenben/subtitle-translator/releases/download/v3.3.1/SubtitleTranslator_3.3.1_x64_setup.exe",
+        "sha256": "E1CD9E89E749FF1DA33E33B53AD8EB910A73C2066AA4285385BDDF29E9D32311"
       },
       "arp": {
         "productCode": "Subtitle Translator",
@@ -307,9 +307,9 @@
       "id": "rockbenben.MdPublisher",
       "repo": "rockbenben/md-publisher",
       "folder": "MdPublisher",
-      "version": "0.4.0",
-      "tag": "v0.4.0",
-      "releaseDate": "2026-10-19",
+      "version": "0.5.0",
+      "tag": "v0.5.0",
+      "releaseDate": "2026-10-27",
       "moniker": "md-publisher",
       "name": "md-publisher",
       "shortDescription": "Write Markdown once, publish in bulk to 少数派 / 知乎 / 公众号 / 什么值得买 / 掘金 / X",
@@ -328,13 +328,13 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "md-publisher-Setup-0.4.0.exe",
-        "url": "https://github.com/rockbenben/md-publisher/releases/download/v0.4.0/md-publisher-Setup-0.4.0.exe",
-        "sha256": "C960A22A54E347AECC520A5B0BF2365B8CE6E9AFEE73980BD583E9B4A2025298"
+        "assetName": "md-publisher-Setup-0.5.0.exe",
+        "url": "https://github.com/rockbenben/md-publisher/releases/download/v0.5.0/md-publisher-Setup-0.5.0.exe",
+        "sha256": "F2884E17FDEA53C03AF3B40F27AB0329C4CD5832CAFD57FFDEC2E5B64218F09D"
       },
       "arp": {
         "productCode": "fc0c7050-e4ae-56dc-8d5f-2589577363f8",
-        "displayName": "md-publisher 0.4.0",
+        "displayName": "md-publisher 0.5.0",
         "publisher": "rockbenben",
         "displayNamePattern": "md-publisher {version}"
       },

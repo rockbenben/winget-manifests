@@ -116,7 +116,10 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "architectures": ["x64", "arm64"],
+        "architectures": [
+          "x64",
+          "arm64"
+        ],
         "assetName": "repo-radar-1.7.0-setup.exe",
         "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.7.0/repo-radar-1.7.0-setup.exe",
         "sha256": "1833FC93BBED97D94D90EB2A5F6905076A7B86C050898E4DF568A13F3BE0AE69"
@@ -129,7 +132,10 @@
       },
       "tagPattern": "v{version}",
       "assetNamePattern": "repo-radar-{version}-setup.exe",
-      "requiredAssets": ["SHA256SUMS", "latest.yml"]
+      "requiredAssets": [
+        "SHA256SUMS",
+        "latest.yml"
+      ]
     },
     {
       "id": "rockbenben.Shuzhai",

@@ -95,9 +95,9 @@
       "id": "rockbenben.RepoRadar",
       "repo": "rockbenben/repo-radar",
       "folder": "RepoRadar",
-      "version": "1.5.3",
-      "tag": "v1.5.3",
-      "releaseDate": "2026-11-20",
+      "version": "1.7.0",
+      "tag": "v1.7.0",
+      "releaseDate": "2026-12-29",
       "moniker": "repo-radar",
       "name": "repo-radar",
       "shortDescription": "Watches all your Git repos and surfaces the few that need you - local-first, tray-resident",
@@ -116,19 +116,20 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "repo-radar-1.5.3-x64-setup.exe",
-        "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.5.3/repo-radar-1.5.3-x64-setup.exe",
-        "sha256": "6742D7A530C20120CA8CEF7ED0A08722ED4DFFE7C172A9FB98552A5FC0591790"
+        "architectures": ["x64", "arm64"],
+        "assetName": "repo-radar-1.7.0-setup.exe",
+        "url": "https://github.com/rockbenben/repo-radar/releases/download/v1.7.0/repo-radar-1.7.0-setup.exe",
+        "sha256": "1833FC93BBED97D94D90EB2A5F6905076A7B86C050898E4DF568A13F3BE0AE69"
       },
       "arp": {
         "productCode": "c22c52bc-3afa-5460-9659-015bb3ff9cae",
-        "displayName": "repo-radar 1.5.3",
+        "displayName": "repo-radar 1.7.0",
         "publisher": "rockbenben",
         "displayNamePattern": "repo-radar {version}"
       },
       "tagPattern": "v{version}",
-      "assetNamePattern": "repo-radar-{version}-x64-setup.exe",
-      "paused": true
+      "assetNamePattern": "repo-radar-{version}-setup.exe",
+      "requiredAssets": ["SHA256SUMS", "latest.yml"]
     },
     {
       "id": "rockbenben.Shuzhai",

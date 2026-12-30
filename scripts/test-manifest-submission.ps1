@@ -10,6 +10,9 @@ function Assert-True([bool]$condition, [string]$message) {
 
 $base = 'a' * 40
 $knownPrs = '[]'
+$comparisonStatus = 'behind'
+$comparisonAhead = 0
+$comparisonBase = $base
 $seen = [System.Collections.Generic.List[string]]::new()
 # The script runs in a child scope; these mocks prevent touching GitHub.
 function Start-Sleep { param($Seconds) }
@@ -18,8 +21,8 @@ function gh {
   $seen.Add($call)
   $global:LASTEXITCODE = 0
   switch -Regex ($call) {
-    '^api repos/fixture/upstream/compare/master\.\.\.fixture:master$' { return '{"ahead_by":0,"status":"behind"}' }
-    '^api --method POST repos/fixture/fork/merge-upstream ' { return '{"merge_type":"fast-forward"}' }
+    '^api repos/fixture/upstream/compare/master\.\.\.fixture:master$' { return (@{ahead_by=$comparisonAhead;status=$comparisonStatus;merge_base_commit=@{sha=$comparisonBase}} | ConvertTo-Json -Depth 3 -Compress) }
+    '^api --method POST repos/fixture/fork/merge-upstream ' { throw 'Must not attempt master synchronization' }
     '^api repos/fixture/fork/git/ref/heads/master ' { return $base }
     '^pr list ' { return $knownPrs }
     '^api repos/fixture/upstream/contents/' { return '[{"type":"dir","name":"1.0.0"}]' }
@@ -78,7 +81,8 @@ try {
   } catch { $failure = $_.Exception.Message }
   Assert-True ($failure -eq 'WinGet submission failed for: rockbenben.Broken 2.0.0') "Partial submission result: '$failure'; calls: $($seen -join '; ')"
   Assert-True (($seen -match '^api repos/fixture/fork/git/commits/').Count -eq 1) 'Ref failure did not probe fork visibility'
-  Assert-True (($seen -match '^api --method POST repos/fixture/fork/merge-upstream ').Count -eq 1) 'Fork was not synced exactly once'
+  Assert-True (($seen -match '^api --method POST repos/fixture/fork/merge-upstream ').Count -eq 0) 'Fork master was mutated'
+  Assert-True (($seen -match '^api repos/fixture/upstream/compare/').Count -eq 1) 'Fork ancestry was not checked once'
   Assert-True (($seen -match '^api --method POST repos/fixture/upstream/pulls .*head=fixture:fixture\.Working-').Count -eq 1) 'Broken package blocked the later package'
 
   $seen.Clear()
@@ -87,6 +91,22 @@ try {
   & "$PSScriptRoot/submit-manifest-pr.ps1" -PendingFile "$root/pending.json" -ManifestRoot "$root/manifests" -Fork 'fixture/fork' -Upstream 'fixture/upstream'
   Assert-True ($LASTEXITCODE -eq 0) 'An entirely successful submission failed'
   Assert-True (($seen -match '^api --method POST repos/fixture/upstream/pulls ').Count -eq 1) 'Successful submission did not open a PR'
+  # A divergent fork or changed ref must never create a submission branch.
+  foreach ($case in @('diverged', 'changed-ref')) {
+    $seen.Clear()
+    $comparisonStatus = if ($case -eq 'diverged') { 'diverged' } else { 'behind' }
+    $comparisonAhead = if ($case -eq 'diverged') { 1 } else { 0 }
+    $comparisonBase = if ($case -eq 'changed-ref') { 'b' * 40 } else { $base }
+    $failure = $null
+    try {
+      & "$PSScriptRoot/submit-manifest-pr.ps1" -PendingFile "$root/pending.json" -ManifestRoot "$root/manifests" -Fork 'fixture/fork' -Upstream 'fixture/upstream'
+    } catch { $failure = $_.Exception.Message }
+    Assert-True ($failure -eq 'WinGet submission failed for: rockbenben.Working 2.0.0') "Unsafe fork $case accepted"
+    Assert-True (($seen -match '^api --method (POST|PUT) ').Count -eq 0) 'Unsafe fork was mutated'
+  }
+  $comparisonStatus = 'behind'
+  $comparisonAhead = 0
+  $comparisonBase = $base
   # Next run must not duplicate the successful PR from the partial run.
   $seen.Clear()
   $knownPrs = '[{"number":1,"state":"OPEN","headRefName":"fixture.Working-2.0.0-existing"}]'

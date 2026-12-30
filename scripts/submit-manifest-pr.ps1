@@ -92,22 +92,24 @@ function Compare-Version([string]$a, [string]$b) {
 $pending = @(Get-Content -LiteralPath $PendingFile -Raw -Encoding UTF8 | ConvertFrom-Json)
 if (@($pending).Count -eq 0) { Write-Host 'nothing to submit'; exit 0 }
 
-# Create refs from a commit reachable from the fork's own master. GitHub may
-# expose an upstream object to GET but reject POST /git/refs referencing it
-# before the fork has actually been synced. Sync once, lazily, never force.
+# Create refs from a commit reachable from the fork's own master. A behind-only
+# fork master is already an upstream ancestor; a PR from it contains only
+# our new manifests. Syncing master can require workflow scope if upstream
+# changed workflow files, so never mutate master merely to submit a manifest.
 $script:forkBaseSha = $null
 function Get-ForkBase {
   if ($script:forkBaseSha) { return $script:forkBaseSha }
   $comparison = Invoke-Gh @('api', "repos/$Upstream/compare/master...${owner}:master") | ConvertFrom-Json
   if ($comparison.ahead_by -ne 0 -or $comparison.status -notin @('identical','behind')) {
-    throw "Fork master has independent commits or cannot be compared; refusing to sync."
+    throw "Fork master has independent commits or cannot be compared; refusing to create a submission branch."
   }
-  if ($comparison.status -eq 'behind') {
-    Invoke-Gh @('api','--method','POST',"repos/$Fork/merge-upstream",'-f','branch=master') | Out-Null
+  $forkSha = (Invoke-Gh @('api',"repos/$Fork/git/ref/heads/master",'--jq','.object.sha')).Trim()
+  if ($forkSha -notmatch '^[0-9a-fA-F]{40}$') { throw 'Could not resolve fork master SHA' }
+  if ($comparison.merge_base_commit.sha -ne $forkSha) {
+    throw 'Fork master changed during comparison or is not a confirmed ancestor; retry later.'
   }
-  $script:forkBaseSha = (Invoke-Gh @('api',"repos/$Fork/git/ref/heads/master",'--jq','.object.sha')).Trim()
-  if ($script:forkBaseSha -notmatch '^[0-9a-fA-F]{40}$') { throw 'Could not resolve fork master SHA' }
-  Write-Host "Submitting to $Fork from its synced master at $script:forkBaseSha"
+  $script:forkBaseSha = $forkSha
+  Write-Host "Submitting to $Fork from confirmed upstream ancestor $script:forkBaseSha"
   return $script:forkBaseSha
 }
 $settings = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json

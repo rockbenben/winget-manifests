@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
 
 PackageIdentifier: rockbenben.WindowShuttle
-PackageVersion: 1.2.0
+PackageVersion: 1.2.1
 PackageLocale: en-US
 Publisher: rockbenben
 PublisherUrl: https://github.com/rockbenben
@@ -22,6 +22,6 @@ Tags:
 - productivity
 - multi-monitor
 - utility
-ReleaseNotesUrl: https://github.com/rockbenben/WindowShuttle/releases/tag/v1.2.0
+ReleaseNotesUrl: https://github.com/rockbenben/WindowShuttle/releases/tag/v1.2.1
 ManifestType: defaultLocale
 ManifestVersion: 1.12.0

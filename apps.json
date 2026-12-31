@@ -42,9 +42,9 @@
       "id": "rockbenben.WindowShuttle",
       "repo": "rockbenben/WindowShuttle",
       "folder": "WindowShuttle",
-      "version": "1.2.0",
-      "tag": "v1.2.0",
-      "releaseDate": "2026-12-29",
+      "version": "1.2.1",
+      "tag": "v1.2.1",
+      "releaseDate": "2026-12-30",
       "moniker": "windowshuttle",
       "name": "WindowShuttle",
       "shortDescription": "Move windows between monitors without dragging - flick one across, or trade two screens whole",
@@ -65,9 +65,9 @@
         "type": "zip",
         "nestedInstallerType": "portable",
         "relativeFilePath": "WindowShuttle.exe",
-        "assetName": "WindowShuttle-v1.2.0-win-x64.zip",
-        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.2.0/WindowShuttle-v1.2.0-win-x64.zip",
-        "sha256": "8283F2B7233186EA7043F5C071974C542BEE03EF4B5CFB9EA0B388194AE13F37"
+        "assetName": "WindowShuttle-v1.2.1-win-x64.zip",
+        "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.2.1/WindowShuttle-v1.2.1-win-x64.zip",
+        "sha256": "80B59AA05AB86913B8DB1E93686784828C898FD9C0FB39093BCB19DC76C74B1F"
       },
       "arp": null,
       "tagPattern": "v{version}",
@@ -85,9 +85,9 @@
           "architectures": [
             "arm64"
           ],
-          "assetName": "WindowShuttle-v1.2.0-win-arm64.zip",
-          "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.2.0/WindowShuttle-v1.2.0-win-arm64.zip",
-          "sha256": "C232A03EB163BFD5F437854E486CC0ED4749FA6176990622FCAC78D1590A6E2C"
+          "assetName": "WindowShuttle-v1.2.1-win-arm64.zip",
+          "url": "https://github.com/rockbenben/WindowShuttle/releases/download/v1.2.1/WindowShuttle-v1.2.1-win-arm64.zip",
+          "sha256": "EA1E358E9FBA309E48F761EC83C8DA4012DB9029613F4C467B79C7ADE3BD72D2"
         }
       ]
     },

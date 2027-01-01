@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
 
 PackageIdentifier: rockbenben.SubtitleTranslator
-PackageVersion: 3.3.1
+PackageVersion: 3.4.0
 PackageLocale: en-US
 Publisher: rockbenben
 PublisherUrl: https://github.com/rockbenben
@@ -23,6 +23,6 @@ Tags:
 - srt
 - llm
 - media
-ReleaseNotesUrl: https://github.com/rockbenben/subtitle-translator/releases/tag/v3.3.1
+ReleaseNotesUrl: https://github.com/rockbenben/subtitle-translator/releases/tag/v3.4.0
 ManifestType: defaultLocale
 ManifestVersion: 1.12.0

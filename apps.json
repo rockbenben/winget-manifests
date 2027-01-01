@@ -241,9 +241,9 @@
       "id": "rockbenben.SubtitleTranslator",
       "repo": "rockbenben/subtitle-translator",
       "folder": "SubtitleTranslator",
-      "version": "3.3.1",
-      "tag": "v3.3.1",
-      "releaseDate": "2026-12-07",
+      "version": "3.4.0",
+      "tag": "v3.4.0",
+      "releaseDate": "2027-01-01",
       "moniker": "subtitle-translator",
       "name": "SubtitleTranslator",
       "privacyUrl": "https://github.com/rockbenben/subtitle-translator/blob/main/PRIVACY.md",
@@ -263,9 +263,9 @@
       "minimumOSVersion": "10.0.0.0",
       "installer": {
         "type": "nullsoft",
-        "assetName": "SubtitleTranslator_3.3.1_x64_setup.exe",
-        "url": "https://github.com/rockbenben/subtitle-translator/releases/download/v3.3.1/SubtitleTranslator_3.3.1_x64_setup.exe",
-        "sha256": "E1CD9E89E749FF1DA33E33B53AD8EB910A73C2066AA4285385BDDF29E9D32311"
+        "assetName": "SubtitleTranslator_3.4.0_x64_setup.exe",
+        "url": "https://github.com/rockbenben/subtitle-translator/releases/download/v3.4.0/SubtitleTranslator_3.4.0_x64_setup.exe",
+        "sha256": "9243E62D2AFAEB7537D3143A461A3C0F592CEC9EED435A091FDB26C691A9BDDC"
       },
       "arp": {
         "productCode": "Subtitle Translator",

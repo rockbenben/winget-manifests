@@ -531,6 +531,7 @@
       "moniker": "stashbay",
       "name": "StashBay",
       "publisher": "StashBay",
+      "privacyUrl": "https://github.com/rockbenben/stashbay/blob/main/PRIVACY.md",
       "shortDescription": "Local Windows file staging shelf and workbench",
       "description": [
         "Keep files on a local shelf, move them between folders, and undo changes."
